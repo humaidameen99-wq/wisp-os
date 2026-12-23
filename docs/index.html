@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Wisp OS download</title>
-<meta name="claude:search" content="Download page for Wisp OS, a very light Linux desktop that starts from a USB stick. Visitors pick a PC or a Mac edition, download it, and follow the steps for their own laptop, including which key opens the boot menu for each brand. Lists game support for Roblox, Minecraft and Fortnite, and shows screenshots on a dark teal and coral landscape. Also known as a distro landing page or ISO download site.">
+<meta name="claude:search" content="Download page for Wisp OS, a very light Linux desktop to try from a USB stick or install in place of Windows or macOS. Visitors pick a PC or a Mac edition, download it, and follow the steps for their own laptop, including which key opens the boot menu for each brand. Lists game support for Roblox, Minecraft and Fortnite, and shows screenshots on a dark teal and coral landscape. Also known as a distro landing page or ISO download site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -39,7 +39,7 @@ header img{margin:clamp(26px,4vw,44px) auto 0;width:min(100%,860px);border-radiu
   </svg>
   <div class="in">
     <h1>Wisp OS</h1>
-    <p>A light, good-looking system that starts from a USB stick. Mini Claude is built in, every colour is yours to change, and Windows or macOS stays untouched.</p>
+    <p>A light, good-looking system that starts from a USB stick. Mini Claude is built in, every colour is yours to change, and you can try it from the stick first or make it replace Windows for good.</p>
     <a class="btn top" href="#get">Choose your laptop</a>
     <img src="claude.jpg" width="1280" height="800" alt="The Wisp OS desktop with Mini Claude asking before it runs a command">
   </div>
@@ -77,15 +77,17 @@ header img{margin:clamp(26px,4vw,44px) auto 0;width:min(100%,860px);border-radiu
 .pick button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer}
 .pick button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
 .key{margin-top:16px;background:var(--card);border-radius:16px;padding:clamp(18px,3vw,28px);display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.cap{flex:none;min-width:104px;padding:20px 22px;text-align:center;border-radius:12px;background:#eef6f3;color:#10292b;font-weight:700;font-size:24px;line-height:1.1;box-shadow:0 6px 0 #9db8b2}.key div:last-child{flex:1 1 260px}
+.cap{flex:none;min-width:104px;padding:20px 22px;text-align:center;border-radius:12px;background:#eef6f3;color:#10292b;font-weight:700;font-size:24px;line-height:1.1;box-shadow:0 6px 0 #9db8b2}.key div:last-child{flex:1 1 260px}.warnbox{margin-top:22px;border:2px solid var(--hot);border-radius:16px;padding:18px 22px}.warnbox p{color:var(--dim);margin-top:4px}.steps b{color:var(--ink)}
 </style>
 <section id="how"><div class="in">
   <h2>Put it on a USB stick</h2>
   <ol class="steps">
-    <li><div><h3>Find an empty USB stick, 4 GB or bigger</h3><p>For games, use a fast USB 3 stick of 64 GB or more. Everything on the stick gets erased. Your laptop’s own drive is not touched.</p></div></li>
+    <li><div><h3>Find an empty USB stick, 4 GB or bigger</h3><p>For games, use a fast USB 3 stick of 64 GB or more. Everything on the stick gets erased.</p></div></li>
     <li><div><h3>Write the download to it with <a href="https://etcher.balena.io/">balenaEtcher</a></h3><p>It is free for Windows and macOS. Choose the file, choose the stick, press Flash. Copying the file across by hand won’t work. If the computer offers to format the stick afterwards, say no.</p></div></li>
     <li><div><h3>Restart and open the start-up menu</h3><p>Leave the stick in, restart, and tap the key for your laptop straight away. Then choose the USB stick.</p></div></li>
+    <li><div><h3>Try it, or install it</h3><p><b>Start Wisp OS</b> runs it from the stick and leaves your computer’s own drive alone. <b>Install Wisp OS</b> deletes Windows or macOS, with every app and file, and puts Wisp OS there instead.</p></div></li>
   </ol>
+  <div class="warnbox"><h3>Before you install</h3><p>Installing can’t be undone. Try Wisp from the stick first and check that Wi-Fi, sound and the touchpad work. Copy your photos, schoolwork and game saves to another drive. To get Windows back later, you need another PC to make a Windows USB stick.</p></div>
   <div class="pick" id="brands" role="group" aria-label="Your laptop brand"></div>
   <div class="key" aria-live="polite"><div class="cap" id="cap"></div><div><h3 id="kt"></h3><p id="kd" style="color:var(--dim)"></p></div></div>
 </div></section>
@@ -125,15 +127,15 @@ footer{background:var(--deep);color:var(--dim);font-size:15px;padding-block:28px
   <dl>
     <div><dt>What it needs</dt><dd>A 64-bit Intel or AMD laptop with 2 GB of memory. 4 GB is better for the web, and 8 GB for games. Laptops with only NVIDIA graphics will run games slowly.</dd></div>
     <div><dt>Mini Claude</dt><dd>Needs internet and your own Claude API key, which is billed to you by how much you use. Everything else works without it.</dd></div>
-    <div><dt>.exe programs</dt><dd>Windows programs don’t run on Wisp OS. Restart without the stick to go back to Windows or macOS.</dd></div>
-    <div><dt>Your files</dt><dd>They are saved on the stick. The stick isn’t encrypted, so don’t keep secrets on it if you might lose it.</dd></div>
+    <div><dt>.exe programs</dt><dd>Windows programs don’t run on Wisp OS. If you only started Wisp from the stick, restart without it to go back to Windows or macOS.</dd></div>
+    <div><dt>Your files</dt><dd>They are saved on the stick, or on the computer once you install. Neither is encrypted, so someone who steals it could read them.</dd></div>
     <div><dt>Mac from 2018 to 2020</dt><dd>First hold Cmd and R while starting, open Startup Security Utility, choose No Security, and allow starting from external media. This makes the Mac less protected, so turn it back on when you stop using Wisp.</dd></div>
     <div><dt>How tested it is</dt><dd>It has been tested in a simulated PC, not yet on real laptops of every brand. Wi-Fi, sound or fingerprint readers may not work on some models.</dd></div>
     <div><dt>Black screen?</dt><dd>Start again and choose “Safe graphics” in the first menu.</dd></div>
     <div><dt>Check your download</dt><dd id="sums"></dd></div>
   </dl>
 </div></section>
-<footer><div class="in">Wisp OS 1.0, a first release. Built from Ubuntu 24.04 packages, which keep their own free software licences; their source is at <a href="https://packages.ubuntu.com/">packages.ubuntu.com</a>. Independent project, not made or endorsed by Canonical, Anthropic, Apple or Microsoft.</div></footer>
+<footer><div class="in">Wisp OS is an early release. Built from Ubuntu 24.04 packages, which keep their own free software licences; their source is at <a href="https://packages.ubuntu.com/">packages.ubuntu.com</a>. Independent project, not made or endorsed by Canonical, Anthropic, Apple or Microsoft.</div></footer>
 
 <script>
 {
