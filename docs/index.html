@@ -137,13 +137,22 @@ footer{background:var(--deep);color:var(--dim);font-size:15px;padding-block:28px
 
 <script>
 {
-// Fill url once the files are hosted. An empty url shows the button as not ready.
-const FILES={pc:{url:'https://github.com/humaidameen99-wq/wisp-os/releases/download/v1.0/wisp-os-pc.iso',size:'517 MB',sum:'2d1a91ba950991b38e414a4646f6b63fb6a3c2ccaac197d98932caba51862c77'},mac:{url:'https://github.com/humaidameen99-wq/wisp-os/releases/download/v1.0/wisp-os-mac.iso',size:'484 MB',sum:'f13d56fa46126e8a54e1205306cff29eb3ea514985e3c2d5a2b7597e6d70bd7b'}};
+// Used until the newest GitHub release answers below.
+const FILES={pc:{url:''},mac:{url:''}};
 const $=i=>document.getElementById(i);
-for(const k in FILES){const f=FILES[k],b=$('dl-'+k);
-  if(f.url)b.href=f.url;else{b.setAttribute('aria-disabled','true');b.textContent='Download opens soon'}
-  $('m-'+k).textContent=f.size+', version 1.0'}
-$('sums').innerHTML='The SHA-256 of each file should match.<br>PC: <code>'+FILES.pc.sum+'</code><br>Mac: <code>'+FILES.mac.sum+'</code>';
+const draw=()=>{for(const k in FILES){const f=FILES[k],b=$('dl-'+k);
+  if(f.url){b.href=f.url;b.removeAttribute('aria-disabled');b.textContent=k==='pc'?'Download for PC':'Download for Mac'}
+  else{b.setAttribute('aria-disabled','true');b.textContent='Download opens soon'}
+  $('m-'+k).textContent=f.url?f.size+', version '+f.ver:''}
+  const d=$('sums');d.textContent='';
+  for(const [k,n] of [['pc','PC'],['mac','Mac']]){if(!FILES[k].sum)continue;const c=document.createElement('code');c.textContent=FILES[k].sum;d.append(n+' SHA-256: ',c,document.createElement('br'))}
+  if(!d.childNodes.length)d.textContent='The SHA-256 of each file shows here once the downloads open.'};
+draw();
+// The buttons switch on by themselves when a release with the .iso files is up.
+fetch('https://api.github.com/repos/humaidameen99-wq/wisp-os/releases/latest').then(r=>r.ok?r.json():null).then(r=>{if(!r)return;
+  for(const k in FILES){const a=r.assets.find(a=>a.name.endsWith('.iso')&&a.name.includes(k));if(!a||!a.browser_download_url.startsWith('https://github.com/'))continue;
+    Object.assign(FILES[k],{url:a.browser_download_url,size:Math.round(a.size/1e6)+' MB',ver:r.tag_name.replace(/^v/,''),sum:(a.digest||'').replace('sha256:','')})}
+  draw()}).catch(()=>{});
 const K={Dell:['F12','Tap F12 when the Dell logo shows.'],HP:['F9','Tap Esc, then F9 for boot options.'],Lenovo:['F12','Tap F12. On some IdeaPads, press the small Novo button beside the power button instead.'],Asus:['Esc','Tap Esc. Some models use F8.'],Acer:['F12','Tap F12. If nothing happens, press F2 first and switch on “F12 Boot Menu”.'],MSI:['F11','Tap F11 when the MSI logo shows.'],Samsung:['F10','Tap F10. Some models use Esc.'],Surface:['Volume down','With the Surface off, hold volume down, press power, and let go when the logo shows.'],Mac:['Option','Hold Option as soon as you press power. Choose the orange “EFI Boot” disk.'],Other:['F12','Try F12, then Esc, F11, F9 or F8. The right key often flashes up as the laptop starts.']};
 const mac=/Mac/.test(navigator.platform||navigator.userAgent)&&!(navigator.maxTouchPoints>1),win=/Win/.test(navigator.platform||navigator.userAgent);
 $('brands').innerHTML=Object.keys(K).map(b=>`<button type="button" id="b-${b}" aria-pressed="false">${b}</button>`).join('');
