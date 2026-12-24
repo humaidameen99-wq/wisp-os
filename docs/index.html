@@ -77,14 +77,17 @@ header img{margin:clamp(26px,4vw,44px) auto 0;width:min(100%,860px);border-radiu
 .pick button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer}
 .pick button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
 .key{margin-top:16px;background:var(--card);border-radius:16px;padding:clamp(18px,3vw,28px);display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.cap{flex:none;min-width:104px;padding:20px 22px;text-align:center;border-radius:12px;background:#eef6f3;color:#10292b;font-weight:700;font-size:24px;line-height:1.1;box-shadow:0 6px 0 #9db8b2}.key div:last-child{flex:1 1 260px}.warnbox{margin-top:22px;border:2px solid var(--hot);border-radius:16px;padding:18px 22px}.warnbox p{color:var(--dim);margin-top:4px}.steps b{color:var(--ink)}
+.cap{flex:none;min-width:104px;padding:20px 22px;text-align:center;border-radius:12px;background:#eef6f3;color:#10292b;font-weight:700;font-size:24px;line-height:1.1;box-shadow:0 6px 0 #9db8b2}.key div:last-child{flex:1 1 260px}.warnbox{margin-top:22px;border:2px solid var(--hot);border-radius:16px;padding:18px 22px}.warnbox p{color:var(--dim);margin-top:4px}.steps b{color:var(--ink)}.steps .sub{counter-reset:none;list-style:disc;display:block;margin:8px 0;padding-left:1.2em;color:var(--dim)}.steps .sub li{display:list-item;margin:4px 0}.steps .sub li::before{content:none}
 </style>
 <section id="how"><div class="in">
-  <h2>Put it on a USB stick</h2>
+  <h2>Download it, format the USB, put it on</h2>
   <ol class="steps">
-    <li><div><h3>Find an empty USB stick, 4 GB or bigger</h3><p>For games, use a fast USB 3 stick of 64 GB or more. Everything on the stick gets erased.</p></div></li>
-    <li><div><h3>Write the download to it with <a href="https://etcher.balena.io/">balenaEtcher</a></h3><p>It is free for Windows and macOS. Choose the file, choose the stick, press Flash. Copying the file across by hand won’t work. If the computer offers to format the stick afterwards, say no.</p></div></li>
-    <li><div><h3>Restart and open the start-up menu</h3><p>Leave the stick in, restart, and tap the key for your laptop straight away. Then choose the USB stick.</p></div></li>
+    <li><div><h3>Download Wisp OS</h3><p>Use the <a href="#get">PC or Mac button</a> above, on a computer. You get one file ending in .iso. Don’t open or unzip it.</p></div></li>
+    <li><div><h3>Plug in a USB stick, 4 GB or bigger</h3><p>For games, use a fast USB 3 stick of 64 GB or more. Copy anything you want off it first, because the next step erases it.</p></div></li>
+    <li><div><h3>Format the USB and put Wisp on it</h3><p>Get the free app <a href="https://etcher.balena.io/">balenaEtcher</a>. It does both jobs at once, so you don’t need to format the stick yourself.</p>
+      <ul class="sub"><li>Press <b>Flash from file</b> and choose the .iso.</li><li>Press <b>Select target</b> and choose your USB stick. Check the name and size.</li><li>Press <b>Flash!</b> and wait until it says it’s complete.</li></ul>
+      <p>Dragging the file onto the stick won’t work. If Windows asks to format the stick afterwards, press Cancel.</p></div></li>
+    <li><div><h3>Restart and open the start-up menu</h3><p>Leave the stick in, restart, and tap the key for your laptop straight away. Find it below. Then choose the USB stick.</p></div></li>
     <li><div><h3>Try it, or install it</h3><p><b>Start Wisp OS</b> runs it from the stick and leaves your computer’s own drive alone. <b>Install Wisp OS</b> deletes Windows or macOS, with every app and file, and puts Wisp OS there instead.</p></div></li>
   </ol>
   <div class="warnbox"><h3>Before you install</h3><p>Installing can’t be undone. Try Wisp from the stick first and check that Wi-Fi, sound and the touchpad work. Copy your photos, schoolwork and game saves to another drive. To get Windows back later, you need another PC to make a Windows USB stick.</p></div>
@@ -150,6 +153,8 @@ const draw=()=>{for(const k in FILES){const f=FILES[k],b=$('dl-'+k);
   for(const [k,n] of [['pc','PC'],['mac','Mac']]){if(!FILES[k].sum)continue;const c=document.createElement('code');c.textContent=FILES[k].sum;d.append(n+' SHA-256: ',c,document.createElement('br'))}
   if(!d.childNodes.length)d.textContent='The SHA-256 of each file shows here once the downloads open.'};
 draw();
+// after pressing download, show what to do next
+for(const k in FILES)$('dl-'+k).addEventListener('click',()=>{if(FILES[k].url)setTimeout(()=>$('how').scrollIntoView(),900)});
 // The buttons switch on by themselves when a release with the .iso files is up.
 fetch('https://api.github.com/repos/humaidameen99-wq/wisp-os/releases/latest').then(r=>r.ok?r.json():null).then(r=>{if(!r)return;
   for(const k in FILES){const a=r.assets.find(a=>a.name.endsWith('.iso')&&a.name.includes(k));if(!a||!a.browser_download_url.startsWith('https://github.com/'))continue;
